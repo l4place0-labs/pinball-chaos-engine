@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#050a10">
+<title>PINBALL: CHAOS ENGINE · 混沌引擎</title>
+<link rel="icon" href="./assets/icon.svg">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body data-phase="menu">
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2L22 12L5 22Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m9.8 2-.6 2.5-2.1 1.2-2.5-.8-2.1 3.8 1.9 1.8v2.8l-1.9 1.9 2.1 3.8 2.5-.8 2.1 1.2.6 2.6h4.4l.6-2.6 2.1-1.2 2.5.8 2.1-3.8-1.9-1.9v-2.8l1.9-1.8-2.1-3.8-2.5.8-2.1-1.2-.6-2.5z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 8h4l6-5v18l-6-5H3zM16.5 8a6 6 0 0 1 0 8M19 4.7a10.4 10.4 0 0 1 0 14.6"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 8h4l6-5v18l-6-5H3zM17 9l5 6m0-6-5 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3M21 9h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v6c0 3-2 7-6 7s-6-4-6-7zM6 5H2c0 5 1 7 5 7m11-7h4c0 5-1 7-5 7M12 16v5M7 21h10"/></symbol>
+<symbol id="diamond" viewBox="0 0 24 24"><path d="M2 9l4-6h12l4 6-10 12zM2 9h20m-10 12L8 9l4-6 4 6-4 12"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8c3 0 5 2 6 7l.5 4c.4 3-2.2 4.2-4.3 2.3L15 15H9l-3.2 3.3C3.7 20.2 1 19 1.5 16L2 12c1-5 3-7 6-7zM5 10.5h5m-2.5-2.4v5M15.5 11.8h.1M18 9.2h.1"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 1L2 14h8l-2 9L22 9h-9l4-8Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 7M4 4v6h6"/></symbol>
+</svg>
+<main id="game">
+  <div class="embers" aria-hidden="true"></div>
+  <div id="stage"><div id="popups"></div><div id="loading"><b></b><span>正在启动引擎</span></div></div>
+  <nav id="tools" aria-label="游戏工具">
+    <button id="compactPause" aria-label="暂停" class="icon"><svg><use href="#pause"/></svg></button>
+    <button id="audio" title="静音" aria-label="静音" class="icon"><svg><use href="#speaker"/></svg></button>
+    <button id="settings" title="游戏设置" aria-label="游戏设置" class="icon"><svg><use href="#gear"/></svg></button>
+    <button id="fullScreen" title="全屏" aria-label="全屏" class="icon"><svg><use href="#full"/></svg></button>
+  </nav>
+  <section id="left">
+    <h1 aria-label="PINBALL: CHAOS ENGINE"><img src="./assets/title.svg" alt="Chaos Engine"><span>PINBALL</span></h1>
+    <div class="actions">
+      <button class="action primary" id="start" disabled><svg><use href="#play"/></svg><strong>开始游戏</strong></button>
+      <button class="action secondary" id="help"><svg><use href="#pad"/></svg>操作说明</button>
+    </div>
+    <div class="keys">
+      <span><kbd>A</kbd><kbd>D</kbd> 挡板</span>
+      <span><kbd>SPACE</kbd> 发射</span>
+    </div>
+  </section>
+  <aside id="hud" aria-label="游戏数据">
+    <div class="hud-surface">
+      <div class="score-block">
+        <h3><i></i>SCORE</h3>
+        <output id="score">0000000</output>
+        <div id="best"><svg><use href="#trophy"/></svg>BEST <b id="record">0000000</b></div>
+      </div>
+      <div id="ballsRow" class="line"><h3>BALLS</h3><div id="balls" aria-label="剩余弹珠 3"><i></i><i></i><i></i></div></div>
+      <div id="comboRow" class="line"><h3>COMBO</h3><div><small id="chain"></small><strong id="multi">×1</strong></div><i id="decay"></i></div>
+      <div id="jack">
+        <h3><svg><use href="#diamond"/></svg>JACKPOT<small id="percentage">0%</small></h3>
+        <div id="meter" aria-label="大奖充能"></div>
+      </div>
+    </div>
+    <div id="rewardStrip"><span id="level">READY</span><small id="condition">等待发射</small></div>
+  </aside>
+  <div id="notice" role="status"></div>
+  <div id="touchpad">
+    <button data-side="0" aria-label="左挡板"><span></span>左挡板</button>
+    <button id="shoot" aria-label="发射弹珠"><svg><use href="#bolt"/></svg><b>发射</b></button>
+    <button data-side="1" aria-label="右挡板">右挡板<span></span></button>
+  </div>
+  <div id="jackpot" aria-hidden="true"><div><small>★ &nbsp; ★ &nbsp; ★</small><strong>JACKPOT</strong><b>+25,000</b></div></div>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <button id="closeModal" class="icon" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <header><i></i><span id="modalTitle"></span></header>
+  <div id="helpContent" class="content">
+    <div class="helpRow"><span>发射弹珠</span><kbd>SPACE</kbd></div>
+    <div class="helpRow"><span>左挡板</span><kbd>A</kbd><kbd>←</kbd></div>
+    <div class="helpRow"><span>右挡板</span><kbd>D</kbd><kbd>→</kbd></div>
+    <div class="helpRow"><span>暂停 / 继续</span><kbd>ESC</kbd></div>
+    <div class="helpRow"><span>重新开始</span><kbd>R</kbd></div>
+    <p>也可以按住球台左半区或右半区挥板。每局三颗球，别让球从挡板之间掉下去。</p>
+    <p><em>连击</em>　在 2.05 秒内再命中一个目标。每 3 连击提升一档倍率，8 连击进入超载，得分翻倍。</p>
+    <p><em>大奖</em>　击破至少一件障碍并充满能量，或在击碎玻璃后 18 秒内命中隐藏的金色六边形。每次大奖额外获得 25,000 分。</p>
+    <button class="action primary" data-do="close">知道了</button>
+  </div>
+  <div id="prefsContent" class="content">
+    <label for="fx">音效音量<output id="fxVal"></output></label><input id="fx" type="range" min="0" max="100">
+    <label for="music">音乐音量<output id="musicVal"></output></label><input id="music" type="range" min="0" max="100">
+    <div class="helpRow">画面质量<div class="segmented"><button id="high">精细</button><button id="low">流畅</button></div></div>
+    <div class="helpRow">镜头震动<button role="switch" id="shake"><i></i></button></div>
+    <button class="action primary" data-do="close">完成</button>
+  </div>
+  <div id="pauseContent" class="content">
+    <button class="action primary" data-do="close"><svg><use href="#play"/></svg>继续游戏</button>
+    <button class="action secondary" data-do="restart"><svg><use href="#repeat"/></svg>重新开始</button>
+    <button class="textButton" data-do="prefs">游戏设置</button>
+    <button class="textButton" data-do="menu">返回主界面</button>
+  </div>
+  <div id="endContent" class="content">
+    <div class="summary">最终得分<strong id="finalScore"></strong></div>
+    <div class="helpRow">最高连击<b id="finalCombo"></b></div>
+    <div class="helpRow">破坏数量<b id="finalBroken"></b></div>
+    <div class="helpRow">特殊奖励<b id="finalSpecial"></b></div>
+    <button class="action primary" data-do="restart"><svg><use href="#repeat"/></svg>重新开始</button>
+    <button class="textButton" data-do="menu">返回主界面</button>
+  </div>
+</dialog>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

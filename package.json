@@ -1,0 +1,28 @@
+{
+  "name": "pinball-chaos-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx tests/physics.ts",
+    "test:soak": "node --import tsx tests/soak.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "offline": "node scripts/offline.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "three": "0.180.0",
+    "@fontsource/orbitron": "5.2.6",
+    "@fontsource/rajdhani": "5.2.6",
+    "@fontsource/barlow-condensed": "5.2.6"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3",
+    "vite": "7.2.4",
+    "tsx": "4.20.6"
+  }
+}

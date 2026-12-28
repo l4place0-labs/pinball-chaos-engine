@@ -1,0 +1,9 @@
+node_modules/
+dist/
+offline/
+*.log
+__pycache__/
+
+.openai/
+.env
+.env.*
