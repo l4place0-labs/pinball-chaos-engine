@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 406 208">
+<defs>
+  <linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#f0f5ff"/><stop offset="1" stop-color="#adbccd"/></linearGradient>
+  <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#ffdf65"/><stop offset=".29" stop-color="#ffbc22"/><stop offset="1" stop-color="#ff7800"/></linearGradient>
+  <filter id="grain" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="3" seed="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+  <g id="chaos" fill-rule="evenodd">
+    <path d="M14 0H67V18H24L21 21V60H67V65L55 78H0V15Z"/>
+    <path d="M73 0H94V29H116V0H137V78H116V48H94V78H73Z"/>
+    <path d="M143 78L153 14L167 0H204L214 78H193L191 63H167L164 78ZM172 18L169 46H189L186 18Z"/>
+    <path d="M233 0H284V64L270 78H219V14ZM245 18L240 23V60H258L263 55V18Z"/>
+    <path d="M304 0H357V18H315L311 22V29L357 35V64L343 78H290V60H332L336 56V50L290 44V14Z"/>
+  </g>
+  <g id="engine">
+   <path id="E" d="M0 0H57V16H20V28H52V44H20V56H57V72H0Z"/>
+   <path id="N" d="M62 72V0H81L104 37V0H123V72H104L81 36V72Z"/>
+   <path d="M142 0H190V17H153L148 22V55H171V44H160V30H190V59L177 72H128V14Z"/>
+   <path d="M196 0H216V72H196Z"/>
+   <use href="#N" x="160"/>
+   <use href="#E" x="289"/>
+  </g>
+</defs>
+<g transform="translate(43 28) skewX(-12)">
+<use href="#chaos" y="5" fill="#425065" stroke="#02060b" stroke-width="3"/>
+<use href="#chaos" fill="url(#white)" filter="url(#grain)"/>
+<path d="M2 15L15 1H65M73 1H94M116 1H137M155 14L168 1H203M221 14L234 1H283M292 14L305 1H356" stroke="#fff" stroke-width="1.5" fill="none"/>
+<g transform="translate(0 87) scale(1.032 1)">
+<use href="#engine" y="5" fill="#873104" stroke="#07090f" stroke-width="3"/>
+<use href="#engine" fill="url(#amber)" filter="url(#grain)"/>
+<path d="M1 1H56M63 1H81M104 1H123M130 14L143 1H189M196 1H216M222 1H241M264 1H283M289 1H346" stroke="#ffe183" stroke-width="1.4" fill="none"/>
+</g>
+</g>
+<g transform="translate(53 4) skewX(-12)" fill="#ffae19"><path d="M0 0H8V12H0ZM13 0H21V12H13ZM26 0H34V12H26ZM39 0H106V3H39ZM39 8H106V11H39ZM250 0H317V3H243ZM250 8H317V11H243ZM322 0H330V12H322ZM335 0H343V12H335ZM348 0H356V12H348Z"/></g>
+<path d="M9 197H364L358 202H6Z" fill="#f4930a"/>
+</svg>
