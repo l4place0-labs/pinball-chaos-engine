@@ -1,0 +1,71 @@
+name: Check the live pinball table
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Publish pinball to GitHub Pages"]
+    branches: [main]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  play:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Install Playwright and headless Chromium
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium --only-shell
+      - name: Check the public site with WebGL 2
+        run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          url = "https://l4place0-labs.github.io/pinball-chaos-engine/"
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader"])
+              page = browser.new_page(viewport={"width": 1080, "height": 680}, locale="zh-CN")
+              page.set_default_timeout(90000)
+              errors, tracks = [], []
+              page.on("pageerror", lambda error: errors.append(str(error)))
+              page.on("requestfailed", lambda request: errors.append(request.url))
+              def record(response):
+                  if response.status >= 400:
+                      errors.append((response.status, response.url))
+                  if ".mp3" in response.url and response.ok:
+                      tracks.append(response.url)
+              page.on("response", record)
+              response = page.goto(url, wait_until="domcontentloaded")
+              assert response.status == 200 and "CHAOS ENGINE" in page.title()
+              page.wait_for_selector("#start:enabled")
+              assert page.locator("#stage canvas").is_visible()
+              print("PASS: public page, WebGL table and controls loaded", page.url)
+              page.locator("#start").click()
+              page.wait_for_selector("body[data-phase=playing]")
+              for key in ["a", "d"]:
+                  page.keyboard.down(key)
+                  assert page.locator(".keys kbd.down").count() == 1
+                  page.wait_for_timeout(130)
+                  page.keyboard.up(key)
+              print("PASS: spring launch and left/right controls")
+              page.wait_for_function("Number(document.querySelector('#score').textContent) > 0")
+              print("PASS: a physical collision scored", page.locator("#score").text_content())
+              page.keyboard.press("Escape")
+              page.wait_for_selector("body[data-phase=paused]")
+              score = page.locator("#score").text_content()
+              page.wait_for_timeout(450)
+              assert page.locator("#score").text_content() == score
+              page.locator("#pauseContent .primary").click()
+              page.wait_for_selector("body[data-phase=playing]")
+              print("PASS: pause and resume")
+              page.wait_for_selector("body[data-phase=ready]", timeout=150000)
+              assert page.locator("#balls .spent").count() == 1
+              page.keyboard.press("Space")
+              page.wait_for_selector("body[data-phase=playing]")
+              assert tracks and not errors, (tracks, errors)
+              print("PASS: drain, relaunch, audio file and zero request or script errors")
+              browser.close()
+          PY
